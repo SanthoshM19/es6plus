@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Methods</title>
+</head>
+<body>
+    <script>
+        var string1=String.fromCharCode(97);
+        console.log(string1); 
+
+        let person="Sudheer";
+        console.log(person.anchor("https://www.google.com"))//converts into anchor element
+
+        //search
+
+        var k="Mahendra";
+        var re=/m/i; // regular expression format searching M in i(i.e case in-sensitive manner and if we want to search with case-sensitive manner remove i and write as /M/.---- i-means ignore case)
+        var h=k.search(re);
+        var n=k.match(re);
+        console.log(h)
+        console.log(n)
+
+        var str1="Koteshwarrao";
+        var split1=str1.split('e');
+        console.log(split1)
+        console.log(split1.join("e"))
+        console.log(str1.slice(3));
+        console.log(str1.slice(2,8));
+        var len=str1.length;
+        console.log(len);
+
+        const a="virat";
+        const b="kohli";
+        const c=a+" "+b;
+        console.log(c);
+
+        const d=a.concat(" ",b);
+        console.log(d);
+
+        const e="Mr ".concat(a," ",b);
+        console.log(e);
+
+        const s="checking for the existence or location";
+        console.log(s.endsWith("n"))
+        console.log(s.includes("fo"));
+        console.log(s.indexOf("fo"));
+        console.log(s.lastIndexOf("or"));
+        
+        //padding
+
+        const p="idli";
+        const q="Masala Dosa";
+
+        const r=p.padEnd(20)+30;
+        const g=q.padEnd(20)+30;
+        console.log(r);
+        console.log(g);
+
+        console.log(p.padStart(20));
+        console.log(q.padStart(20));
+    
+
+        console.log(p.padStart(20,"."));
+        console.log(q.padStart(20,"."));
+
+        //replace
+
+        const x="javascript";
+        const y=x.replace('v','g');
+        console.log(y);
+        
+        //slice
+        const z="ReactJs";
+        const slicedPart=z.slice(2);
+        console.log(slicedPart);
+        console.log(z);
+ 
+        //split
+        const split2=z.split('e') ;
+        const split3=z.split('');
+        console.log(split2);
+        console.log(split3);
+
+       // finding how many words in para
+       const paragraph="We build application from scratch, tailored to the unique business requirements";
+       const split4=paragraph.split(" ");
+       console.log(split4);
+       console.log(split4.length);// to find the no of words in split4
+
+    //    const wordCount = paragraph.replace(/[^\w\s]/g, "").split(/\s+/).length;
+    const wordCount = paragraph.replace(/[^\w\s]/g,"").split(" ");
+    console.log(wordCount);
+
+    // toString()--wrapper class
+
+    const n1=new String("India");
+    console.log(n1);
+    console.log(n1.toString()); 
+   
+    //valueOf();
+    const n2=new Number(34);
+    console.log(n2);
+    console.log(n2.valueOf());
+
+    //trim()
+    //trimStart()
+    //trimEnd()
+
+
+
+    </script>
+</body>
+</html>

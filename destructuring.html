@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destructuring</title>
+</head>
+<body>
+    <script>
+        var a=100,b=150,c=200,d=250;
+        var [x,y,z,w]=[1,3,4,6,8,9,7];
+        console.log(y);
+        console.log(z);
+
+        //swap two numbers
+
+        var m=20;
+        var n=30;
+        [m,n]=[n,m];
+        console.log(m);
+        console.log(n);
+
+        //object destructuring
+
+        var ob={
+            firstname:"Virat",
+            lastname:"Kohli"
+        }
+
+        var {firstname,lastname}=ob;
+        console.log(firstname);
+        console.log(lastname);
+
+        //or
+
+        var{lastname,firstname}=ob;
+        console.log(firstname);
+        console.log(lastname);
+
+        //or
+
+        var{firstname:fn,lastname:ln}=ob;
+        console.log(fn);
+        console.log(ln);
+        
+        ////
+        
+        // spread operator
+        var ar=[1,2,5,7]
+        console.log(ar); // Array(4)  0: 1 1:2 2:5 3:7
+        console.log(...ar); //1 2 5 7
+    </script>
+</body>
+</html>

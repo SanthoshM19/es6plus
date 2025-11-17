@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Types of Event Handling</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/rxjs/7.8.2/rxjs.umd.min.js" integrity="sha512-9rY+ul/tDd5uFmYIG3Wf6sTYh44qwK7ZUcAejPR1RzZ4I09ubJBeOoMvLtIUjXWN5ZfR8WgZx9gwnZhMQ0ve9A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <button onclick="alert('First Button')">First Button</button>
+    <br>
+    <button id="d2">Second Button</button><br>
+    <button id="d3">Third Button</button><br>
+    <button id="d4">Fourth Button</button><br>
+    <button id="d5">Fifth Button</button>
+    <!--***Dynamic list and buttons-->
+    <ul id="list">
+
+    </ul>
+
+    <script>
+        document.getElementById("d2").addEventListener("click",function(){
+            alert("This is Second Button");
+        })
+
+        document.getElementById("d3").onclick=function(){
+            alert("This is Third Button");
+        }
+
+        //using Jquery-cdn is in head tag
+        console.dir($);
+        $("#d4").on("click",function(){
+            alert("This is Fourth Button")
+        })
+
+        //using rxjs--cdn in head tag
+        rxjs.fromEvent(document.getElementById("d5"),"click").subscribe(function(){alert("This is Fifth Button")});
+
+        //*** dynamic list and buttons
+
+        var list=document.getElementById("list");
+        var criketers=["virat","dhoni","jadeja","ganguly"];
+        
+        criketers.forEach(function(cricketer,i){
+            var nli=document.createElement("li");
+            nli.innerText=cricketer;
+
+            var delbtn=document.createElement("button");
+            delbtn.innerText='Delete'
+
+            nli.appendChild(delbtn);
+            list.appendChild(nli);
+
+            delbtn.onclick=function(){
+                // alert("Hi");
+                alert(i); //shows index of element;
+                
+            }
+
+        })
+        
+
+    </script>
+</body>
+</html>
